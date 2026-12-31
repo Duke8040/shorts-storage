@@ -1,0 +1,26 @@
+{
+ "name": "2027-01-01-1100-quit-trap",
+ "channelId": "UCrsxWZMtnbNsNBR40PYgTrQ",
+ "videoId": "on_lOMnkrqg",
+ "url": "https://youtu.be/on_lOMnkrqg",
+ "title": "Why Your Resolution Dies on Day 10 (The Quit Trap) 🪤",
+ "privacy": "private",
+ "publishAt": "2027-01-01T18:00:00Z",
+ "uploadedAt": "2026-12-31T18:55:06.103Z",
+ "buffer": [
+  {
+   "service": "instagram",
+   "name": "storyforgechapters",
+   "postId": "6b36a51f2d966fc1e3585aef",
+   "status": "scheduled",
+   "dueAt": "2027-01-01T18:00:00.000Z"
+  },
+  {
+   "service": "tiktok",
+   "name": "storyforge.storie",
+   "postId": "6b36a5202d966fc1e3585af0",
+   "status": "scheduled",
+   "dueAt": "2027-01-01T18:00:00.000Z"
+  }
+ ]
+}
