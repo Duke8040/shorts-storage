@@ -1,0 +1,57 @@
+name: Post video
+on:
+  push:
+    branches: ['post/**']
+concurrency:
+  group: post-${{ github.ref_name }}
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: YouTube
+        id: youtube
+        run: node poster/post.mjs
+        env:
+          YT_KEYS: ${{ secrets.YT_KEYS }}
+      - name: Instagram and TikTok
+        id: buffer
+        if: always()
+        env:
+          BUFFER_KEYS: ${{ secrets.BUFFER_KEYS }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          name=$(node -p "require('./job/job.json').name")
+          if [ "$REPO_PRIVATE" != true ] && [ "$(node -p "(require('./job/job.json').buffer||[]).length")" != 0 ]; then
+            gh release view media >/dev/null 2>&1 || gh release create media --target main --title "Video files" --notes "Temporary copies for Buffer to fetch. Removed after two weeks."
+            cp job/video.mp4 "/tmp/$name.mp4" && gh release upload media "/tmp/$name.mp4" --clobber
+            gh release view media --json assets --jq '.assets[] | select((.createdAt | fromdateiso8601) < (now - 14*86400)) | .name' | while read -r old; do gh release delete-asset media "$old" -y; done
+          fi
+          VIDEO_URL="https://github.com/$GH_REPO/releases/download/media/$name.mp4" node poster/buffer.mjs
+      - name: Save the result on main
+        if: always()
+        env:
+          JOB_BRANCH: ${{ github.ref_name }}
+          ALL_OK: ${{ steps.youtube.outcome == 'success' && steps.buffer.outcome == 'success' }}
+        run: |
+          name=$(node -p "require('./job/job.json').name")
+          [ -f "posted/$name.json" ] || { mkdir -p posted; echo "{\"name\":\"$name\",\"error\":\"Nothing was posted; see the Actions run.\"}" > "posted/$name.json"; }
+          cp "posted/$name.json" /tmp/result.json
+          git config user.name "Video poster"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main && git checkout -q -f -B main FETCH_HEAD
+            mkdir -p posted && cp /tmp/result.json "posted/$name.json"
+            git add "posted/$name.json"
+            git diff --cached --quiet && break
+            git commit -qm "Posted $name"
+            git push -q origin main && break
+            sleep $((i * 4))
+          done
+          # A failed job keeps its branch, so it can be run again without repeating what worked.
+          if [ "$ALL_OK" = true ]; then git push -q origin --delete "$JOB_BRANCH"; fi

@@ -1,0 +1,29 @@
+name: Check keys
+on:
+  workflow_dispatch:
+  push:
+    branches: ['check/**']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node poster/check.mjs
+        env:
+          YT_KEYS: ${{ secrets.YT_KEYS }}
+          BUFFER_KEYS: ${{ secrets.BUFFER_KEYS }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+      - name: Save the result on main
+        env:
+          FROM: ${{ github.ref_name }}
+        run: |
+          cp poster/status.json /tmp/status.json
+          git config user.name "Video poster"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch -q --depth 1 origin main && git checkout -q -f -B main FETCH_HEAD
+          cp /tmp/status.json poster/status.json
+          git add poster/status.json && git commit -qm "Checked the keys" && git push -q origin main
+          case "$FROM" in check/*) git push -q origin --delete "$FROM";; esac
