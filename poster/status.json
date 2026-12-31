@@ -1,0 +1,14 @@
+{
+ "checkedAt": "2026-12-31T07:00:24.316Z",
+ "repositoryPublic": false,
+ "youtube": [
+  {
+   "error": "YT_KEYS is missing or was not pasted whole."
+  }
+ ],
+ "buffer": [
+  {
+   "error": "BUFFER_KEYS is missing."
+  }
+ ]
+}
