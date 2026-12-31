@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-31T07:26:46.098Z",
+ "checkedAt": "2026-12-31T07:29:59.156Z",
  "repositoryPublic": true,
  "youtube": [
   {
@@ -15,15 +15,22 @@
  ],
  "buffer": [
   {
-   "service": "instagram",
-   "name": "storyforgechapters",
+   "service": "tiktok",
+   "name": "storyforge.storie",
    "ok": true,
    "scheduledPostLimit": 10,
    "channelLimit": 3
   },
   {
-   "service": "youtube",
-   "name": "Howtheworldrunsshorts",
+   "service": "tiktok",
+   "name": "how.the.world.run5",
+   "ok": true,
+   "scheduledPostLimit": 10,
+   "channelLimit": 3
+  },
+  {
+   "service": "instagram",
+   "name": "storyforgechapters",
    "ok": true,
    "scheduledPostLimit": 10,
    "channelLimit": 3
