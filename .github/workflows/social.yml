@@ -1,0 +1,33 @@
+name: Instagram and TikTok numbers
+on:
+  workflow_dispatch:
+  schedule:
+    # Soon after the 11 AM, 5 PM and 7 PM Denver posts, and twice in between.
+    - cron: '20 0,2,8,14,18 * * *'
+  workflow_run:
+    workflows: [Post video]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [poster/social.mjs, .github/workflows/social.yml]
+concurrency:
+  group: social
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch -q --depth 1 origin social && git show FETCH_HEAD:social.json > old-social.json || rm -f old-social.json
+          node poster/social.mjs
+        env:
+          BUFFER_KEYS: ${{ secrets.BUFFER_KEYS }}
+      - name: Save on the social branch
+        run: |
+          git config user.name "Video poster"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan fresh && git rm -rfq --cached . && git add -f social.json
+          git commit -qm "Latest numbers" && git push -q --force origin HEAD:social

@@ -21,3 +21,5 @@ Files stay under 100 MB. YouTube finds repeats by title and Buffer by caption, s
 **Check the keys** without posting: push any commit of `main` to a branch named `check/now`, then read `poster/status.json` on `main`.
 
 The repository has to be public for Instagram and TikTok, because Buffer fetches each video from a link. Secrets stay hidden either way.
+
+**Channel Studio's Instagram and TikTok numbers** come from `social.json` on the `social` branch, which the “Instagram and TikTok numbers” workflow replaces a few times a day. Buffer's free plan allows about 1,000 requests a month, so don't run it more often.

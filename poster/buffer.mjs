@@ -6,7 +6,7 @@ const API = process.env.FAKE_BUFFER || 'https://api.buffer.com';
 const clean = (s) => String(s || '').toLowerCase().replace(/^@/, '').trim();
 export const keysFrom = (s) => (s || '').split(/[\s,]+/).filter(Boolean);
 
-async function ask(key, query, variables = {}) {
+export async function ask(key, query, variables = {}) {
   const r = await fetch(API, { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: JSON.stringify({ query, variables }) });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401 || r.status === 403) throw new Error('Buffer refused a key in BUFFER_KEYS. Make a new one in Buffer.');
