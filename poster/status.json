@@ -1,14 +1,39 @@
 {
- "checkedAt": "2026-12-31T07:00:24.316Z",
- "repositoryPublic": false,
+ "checkedAt": "2026-12-31T07:26:46.098Z",
+ "repositoryPublic": true,
  "youtube": [
   {
-   "error": "YT_KEYS is missing or was not pasted whole."
+   "id": "UC-6ojYfLxHTS6kAEoGqVzgw",
+   "title": "Howtheworldrunsshorts",
+   "ok": true
+  },
+  {
+   "id": "UCrsxWZMtnbNsNBR40PYgTrQ",
+   "title": "Storyforge Stories",
+   "ok": true
   }
  ],
  "buffer": [
   {
-   "error": "BUFFER_KEYS is missing."
+   "service": "instagram",
+   "name": "storyforgechapters",
+   "ok": true,
+   "scheduledPostLimit": 10,
+   "channelLimit": 3
+  },
+  {
+   "service": "youtube",
+   "name": "Howtheworldrunsshorts",
+   "ok": true,
+   "scheduledPostLimit": 10,
+   "channelLimit": 3
+  },
+  {
+   "service": "instagram",
+   "name": "how_theworldrunsshorts",
+   "ok": true,
+   "scheduledPostLimit": 10,
+   "channelLimit": 3
   }
  ]
 }
