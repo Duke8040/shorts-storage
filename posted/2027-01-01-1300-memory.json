@@ -1,0 +1,26 @@
+{
+ "name": "2027-01-01-1300-memory",
+ "channelId": "UC-6ojYfLxHTS6kAEoGqVzgw",
+ "videoId": "RYYNz2utrbY",
+ "url": "https://youtu.be/RYYNz2utrbY",
+ "title": "Nobody Remembers Your Most Embarrassing Moment 🫣",
+ "privacy": "private",
+ "publishAt": "2027-01-01T20:00:00Z",
+ "uploadedAt": "2027-01-01T18:35:48.831Z",
+ "buffer": [
+  {
+   "service": "instagram",
+   "name": "how_theworldrunsshorts",
+   "postId": "6b37f20d85d68a419c592901",
+   "status": "scheduled",
+   "dueAt": "2027-01-01T20:00:00.000Z"
+  },
+  {
+   "service": "tiktok",
+   "name": "how.the.world.run5",
+   "postId": "6b37f20e7dc5efb273607ab8",
+   "status": "scheduled",
+   "dueAt": "2027-01-01T20:00:00.000Z"
+  }
+ ]
+}
