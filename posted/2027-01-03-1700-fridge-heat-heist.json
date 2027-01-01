@@ -1,0 +1,26 @@
+{
+ "name": "2027-01-03-1700-fridge-heat-heist",
+ "channelId": "UC-6ojYfLxHTS6kAEoGqVzgw",
+ "videoId": "PAqfHdAKsP8",
+ "url": "https://youtu.be/PAqfHdAKsP8",
+ "title": "Your Fridge Has Never Made Anything Cold (The Heat Heist) 🧊",
+ "privacy": "private",
+ "publishAt": "2027-01-04T00:00:00Z",
+ "uploadedAt": "2027-01-01T07:49:21.272Z",
+ "buffer": [
+  {
+   "service": "instagram",
+   "name": "how_theworldrunsshorts",
+   "postId": "6b375a877dc5efb27319e518",
+   "status": "scheduled",
+   "dueAt": "2027-01-04T00:00:00.000Z"
+  },
+  {
+   "service": "tiktok",
+   "name": "how.the.world.run5",
+   "postId": "6b375a88bb0f54f22d4e4fb8",
+   "status": "scheduled",
+   "dueAt": "2027-01-04T00:00:00.000Z"
+  }
+ ]
+}
