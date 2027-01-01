@@ -1,0 +1,26 @@
+{
+ "name": "2027-01-02-1100-lie-chickens",
+ "channelId": "UCrsxWZMtnbNsNBR40PYgTrQ",
+ "videoId": "LC6-DARib3c",
+ "url": "https://youtu.be/LC6-DARib3c",
+ "title": "In This World, Every Lie Gives You a Chicken 🐔",
+ "privacy": "private",
+ "publishAt": "2027-01-02T18:00:00Z",
+ "uploadedAt": "2027-01-01T20:10:38.670Z",
+ "buffer": [
+  {
+   "service": "instagram",
+   "name": "storyforgechapters",
+   "postId": "6b3808515871fb99d59b331d",
+   "status": "scheduled",
+   "dueAt": "2027-01-02T18:00:00.000Z"
+  },
+  {
+   "service": "tiktok",
+   "name": "storyforge.storie",
+   "postId": "6b380852392b2fb2d3e2ffa3",
+   "status": "scheduled",
+   "dueAt": "2027-01-02T18:00:00.000Z"
+  }
+ ]
+}
