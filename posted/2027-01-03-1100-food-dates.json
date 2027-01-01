@@ -1,0 +1,26 @@
+{
+ "name": "2027-01-03-1100-food-dates",
+ "channelId": "UC-6ojYfLxHTS6kAEoGqVzgw",
+ "videoId": "pNa1t1VZ-Oo",
+ "url": "https://youtu.be/pNa1t1VZ-Oo",
+ "title": "Is Food Really Bad After the Date? 🥛",
+ "privacy": "private",
+ "publishAt": "2027-01-03T18:00:00Z",
+ "uploadedAt": "2027-01-01T07:48:42.733Z",
+ "buffer": [
+  {
+   "service": "instagram",
+   "name": "how_theworldrunsshorts",
+   "postId": "6b375a6485d68a419c1498b7",
+   "status": "scheduled",
+   "dueAt": "2027-01-03T18:00:00.000Z"
+  },
+  {
+   "service": "tiktok",
+   "name": "how.the.world.run5",
+   "postId": "6b375a641ce30ac4b7e6ef13",
+   "status": "scheduled",
+   "dueAt": "2027-01-03T18:00:00.000Z"
+  }
+ ]
+}
