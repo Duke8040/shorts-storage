@@ -58,7 +58,7 @@ node studio/render.mjs studio/test/scene.js $S/out/test      # then open out/tes
 7. Write one job file per video as `poster/README.md` says: `publishAt` with the Denver offset (`-07:00` winter, `-06:00` summer), `madeForKids: false`, `synthetic: true`, a title and a caption never used before, and both `buffer` accounts.
 8. In Git Bash (not WSL): `bash poster/submit.sh job.json video.mp4`.
 9. After a minute or two, `git pull` and read `posted/<name>.json` for every job.
-   - `"held": true` on TikTok is normal: the queue is full and GitHub sends it later. Do not submit it again or add it by hand.
+   - `"held": true` on Instagram or TikTok is normal: that queue is full and GitHub sends it later. Do not submit it again or add it by hand.
    - An `error`: read the Actions run (`gh run list`), fix the cause, run the same job again. Never use a second way of posting until you have confirmed nothing was posted on that app.
 10. Record each video in `channel/schedule.json` and its topic in `studio/topics.md`; commit the topics, `git pull --rebase`, push. Never force push.
 11. Check that last week's videos are public, and check open GitHub issues (a missed held post opens one). `social.json` on the `social` branch listed no posts on Jan 2, so do not treat it as proof either way.
