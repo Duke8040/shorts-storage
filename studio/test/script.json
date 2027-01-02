@@ -1,0 +1,11 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lines": [
+  "Why is a golf ball covered in dents?",
+  "A smooth ball drags a wide pocket of churning air behind it, and that pocket pulls it backward.",
+  "Dimples stir up the thin layer of air touching the ball.",
+  "That stirred air hugs the ball longer, so the pocket behind it gets smaller.",
+  "Less drag means a much longer flight, about twice as far as a smooth ball."
+ ]
+}
