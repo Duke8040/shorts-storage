@@ -6,19 +6,22 @@
  "title": "People Like You More Than You Think 🧡",
  "privacy": "private",
  "publishAt": "2027-01-04T03:00:00Z",
- "uploadedAt": "2027-01-01T18:40:17.991Z",
+ "uploadedAt": "2027-01-02T02:13:11.814Z",
+ "note": "Already on the channel, so it was not uploaded again.",
  "buffer": [
   {
    "service": "instagram",
    "name": "how_theworldrunsshorts",
-   "postId": "6b37f325392b2fb2d3d8e0cd",
+   "postId": "6b385d3f5871fb99d5bf310e",
    "status": "scheduled",
    "dueAt": "2027-01-04T03:00:00.000Z"
   },
   {
    "service": "tiktok",
    "name": "how.the.world.run5",
-   "error": "Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+   "postId": "6b385d3f85d68a419c8956ac",
+   "status": "scheduled",
+   "dueAt": "2027-01-04T03:00:00.000Z"
   }
  ]
 }
