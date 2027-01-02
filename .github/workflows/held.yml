@@ -1,0 +1,51 @@
+name: Send held TikTok posts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 */3 * * *'
+  push:
+    branches: [main]
+    paths: [poster/release.mjs, .github/workflows/held.yml]
+concurrency:
+  group: held
+permissions:
+  contents: write
+  issues: write
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Send what fits
+        run: node poster/release.mjs
+        env:
+          BUFFER_KEYS: ${{ secrets.BUFFER_KEYS }}
+          HELD_REPORT: /tmp/held-report.txt
+      - name: Save the result on main
+        if: always()
+        run: |
+          changed=$(git status --porcelain --untracked-files=no -- posted | cut -c4-)
+          [ -n "$changed" ] || exit 0
+          rm -rf /tmp/held && mkdir -p /tmp/held && cp $changed /tmp/held/
+          git config user.name "Video poster"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main && git checkout -q -f -B main FETCH_HEAD
+            cp /tmp/held/*.json posted/
+            git add posted
+            git diff --cached --quiet && exit 0
+            git commit -qm "Held TikTok posts"
+            git push -q origin main && exit 0
+            sleep $((i * 4))
+          done
+          exit 1
+      - name: Tell the owner about posts that were not sent
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/held-report.txt ] || exit 0
+          gh issue create --title "A held TikTok post was not sent" --body-file /tmp/held-report.txt

@@ -14,6 +14,8 @@ Posts videos to YouTube directly, and to Instagram and TikTok through Buffer's o
 3. After a minute or two, read `posted/<name>.json` on `main`. Any `error` in it says what failed.
    A failed job keeps its `post/<name>` branch. Run its Actions run again, or run submit.sh again: whatever already worked is not repeated.
 
+**A full TikTok queue (How the World Works only).** Buffer holds 10 waiting posts for each account. A post that does not fit is not an error: `posted/<name>.json` shows `"held": true` for TikTok, and the job counts as done. Do not submit it again, and do not add it to Buffer by hand. The “Send held TikTok posts” workflow runs every three hours and puts held posts into Buffer, earliest first, at their original times. If a time passes first, the post is not sent late: the entry gets `"missed": true` with an `error`, the run fails, and an issue is opened. To cancel a held post, delete its TikTok entry from the file on `main`.
+
 Files stay under 100 MB. YouTube finds repeats by title and Buffer by caption, so keep both unique.
 
 **Secrets** (Settings → Secrets and variables → Actions): `YT_KEYS` from Channel Studio → Channels → Copy cloud key. `BUFFER_KEYS` from Buffer's API settings, one key per line for each Buffer account.

@@ -32,7 +32,10 @@ jobs:
             cp job/video.mp4 "/tmp/$name.mp4" && gh release upload media "/tmp/$name.mp4" --clobber
             gh release view media --json assets --jq '.assets[] | select((.createdAt | fromdateiso8601) < (now - 14*86400)) | .name' | while read -r old; do gh release delete-asset media "$old" -y; done
           fi
-          VIDEO_URL="https://github.com/$GH_REPO/releases/download/media/$name.mp4" node poster/buffer.mjs
+          # What main already records: posts already sent or held are not sent again.
+          rm -rf /tmp/main && mkdir -p /tmp/main
+          git fetch -q --depth 1 origin main && git archive FETCH_HEAD posted | tar -x -C /tmp/main
+          MAIN_POSTED=/tmp/main/posted VIDEO_URL="https://github.com/$GH_REPO/releases/download/media/$name.mp4" node poster/buffer.mjs
       - name: Save the result on main
         if: always()
         env:
@@ -42,11 +45,15 @@ jobs:
           name=$(node -p "require('./job/job.json').name")
           [ -f "posted/$name.json" ] || { mkdir -p posted; echo "{\"name\":\"$name\",\"error\":\"Nothing was posted; see the Actions run.\"}" > "posted/$name.json"; }
           cp "posted/$name.json" /tmp/result.json
+          channel=$(node -p "require('./job/job.json').channelId")
           git config user.name "Video poster"
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q --depth 1 origin main && git checkout -q -f -B main FETCH_HEAD
-            mkdir -p posted && cp /tmp/result.json "posted/$name.json"
+            mkdir -p posted
+            # If the Buffer step never ran, keep what main already knew about Instagram and TikTok.
+            node -e 'const fs=require("fs"),[c,n,m]=process.argv.slice(1);if(c==="UC-6ojYfLxHTS6kAEoGqVzgw"&&fs.existsSync(m)){const a=JSON.parse(fs.readFileSync(n)),b=JSON.parse(fs.readFileSync(m));if(!a.buffer&&b.buffer)fs.writeFileSync(n,JSON.stringify({...a,buffer:b.buffer},null,1)+"\n")}' "$channel" /tmp/result.json "posted/$name.json"
+            cp /tmp/result.json "posted/$name.json"
             git add "posted/$name.json"
             git diff --cached --quiet && break
             git commit -qm "Posted $name"
