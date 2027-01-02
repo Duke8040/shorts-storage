@@ -27,6 +27,7 @@ export async function channels(keys) {
 }
 // Holding posts for a full queue, and remembering what was already sent, is for How the World Works only.
 export const HTWW = 'UC-6ojYfLxHTS6kAEoGqVzgw';
+export const appName = (service) => service === 'tiktok' ? 'TikTok' : 'Instagram';
 export const sameAccount = (a, b) => a.service === b.service && clean(a.name) === clean(b.name);
 export const isFull = (m) => /scheduled posts? limit|LimitReachedError/i.test(m || '');
 export function find(list, want) {
@@ -61,12 +62,12 @@ export function records(dir) {
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ file: `${dir}/${f}`, data: JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')) }));
 }
 async function send(job, want, list, url, waiting) {
-  const ours = job.channelId === HTWW, canHold = ours && want.service === 'tiktok' && Boolean(job.publishAt);
+  const ours = job.channelId === HTWW, canHold = ours && Boolean(job.publishAt);
   const c = find(list, want);
   const text = want.caption ?? job.caption ?? job.title;
   const there = await existing(c, text, ours);
   if (there) return there;
-  const held = () => ({ held: true, dueAt: new Date(job.publishAt).toISOString(), caption: text, synthetic: job.synthetic, video: url, heldAt: new Date().toISOString(), note: 'The TikTok queue is full. This is not in Buffer yet; it is sent when there is room.' });
+  const held = () => ({ held: true, dueAt: new Date(job.publishAt).toISOString(), caption: text, synthetic: job.synthetic, video: url, heldAt: new Date().toISOString(), note: `The ${appName(want.service)} queue is full. This is not in Buffer yet; it is sent when there is room.` });
   // A post with an earlier time is still waiting for room, so it goes first.
   if (canHold && waiting.some((w) => sameAccount(w, want) && Date.parse(w.dueAt) > Date.now() && Date.parse(w.dueAt) <= Date.parse(job.publishAt))) return held();
   try { return await create(c, { text, synthetic: job.synthetic, publishAt: job.publishAt, url }); } catch (e) { if (canHold && isFull(e.message)) return held(); throw e; }

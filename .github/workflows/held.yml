@@ -1,4 +1,4 @@
-name: Send held TikTok posts
+name: Send held posts
 on:
   workflow_dispatch:
   schedule:
@@ -37,7 +37,7 @@ jobs:
             cp /tmp/held/*.json posted/
             git add posted
             git diff --cached --quiet && exit 0
-            git commit -qm "Held TikTok posts"
+            git commit -qm "Held posts"
             git push -q origin main && exit 0
             sleep $((i * 4))
           done
@@ -48,4 +48,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -f /tmp/held-report.txt ] || exit 0
-          gh issue create --title "A held TikTok post was not sent" --body-file /tmp/held-report.txt
+          gh issue create --title "A held post was not sent" --body-file /tmp/held-report.txt
