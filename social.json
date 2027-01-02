@@ -1,0 +1,44 @@
+{
+ "updatedAt": "2027-01-02T08:56:58.943Z",
+ "triedAt": "2027-01-02T08:56:58.943Z",
+ "days": 30,
+ "errors": [],
+ "accounts": [
+  {
+   "id": "6b3368d2ff36e1dda224ccb8",
+   "service": "instagram",
+   "name": "how_theworldrunsshorts",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b3368d2ff36e1dda224ccb8_1798531283003",
+   "url": "https://instagram.com/how_theworldrunsshorts",
+   "problem": null,
+   "posts": []
+  },
+  {
+   "id": "6b34d3e9ff36e1dda23e35f5",
+   "service": "instagram",
+   "name": "storyforgechapters",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b34d3e9ff36e1dda23e35f5_1798624233304",
+   "url": "https://instagram.com/storyforgechapters",
+   "problem": null,
+   "posts": []
+  },
+  {
+   "id": "6b35c27fff36e1dda250087e",
+   "service": "tiktok",
+   "name": "how.the.world.run5",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b35c27fff36e1dda250087e_1798685371343",
+   "url": "https://tiktok.com/@how.the.world.run5",
+   "problem": null,
+   "posts": []
+  },
+  {
+   "id": "6b35c2e4ff36e1dda2500bcd",
+   "service": "tiktok",
+   "name": "storyforge.storie",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b35c2e4ff36e1dda2500bcd_1798685412835",
+   "url": "https://tiktok.com/@storyforge.storie",
+   "problem": null,
+   "posts": []
+  }
+ ]
+}
