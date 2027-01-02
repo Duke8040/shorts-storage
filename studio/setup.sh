@@ -8,7 +8,7 @@ mkdir -p "$S/models" "$S/out" "$S/channel"; cd "$S"
 boot/Scripts/python -m pip -q install uv
 # The voice libraries need Python 3.12; uv downloads it if the PC has only a newer one.
 [ -d venv ] || boot/Scripts/uv venv -q -p 3.12 venv
-boot/Scripts/uv pip install -q -p venv kokoro-onnx soundfile faster-whisper imageio-ffmpeg
+boot/Scripts/uv pip install -q -p venv kokoro-onnx soundfile faster-whisper imageio-ffmpeg scipy
 [ -f package.json ] || npm init -y >/dev/null
 npm i --silent playwright-core @fontsource/nunito
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do

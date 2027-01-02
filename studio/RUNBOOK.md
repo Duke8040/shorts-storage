@@ -19,7 +19,18 @@ Until the switch-over below is finished, the cloud routine "Make the weekly batc
 | Long videos, custom thumbnails | Not part of the weekly batch |
 | Music and sound effects | Only what the channel code makes itself. No downloaded music. |
 
-**Posting times** are being changed by separate work. Use the latest times the owner has confirmed (HTWW Manager's memory, or the newest entries in `channel/schedule.json`). The old routine used weekdays 5 PM, weekends 11 AM and 5 PM, America/Denver. Do not guess: ask if unsure.
+### Posting times (America/Denver, approved Jan 2, 2027)
+
+| Days | Times |
+|---|---|
+| Saturday and Sunday, always | 11 AM and 5 PM |
+| Jan 4, 6, 8 (Mon, Wed, Fri) | 11 AM |
+| Jan 5, 7 (Tue, Thu) | 1 PM |
+| Jan 11, 13, 15 (Mon, Wed, Fri) | 1 PM |
+| Jan 12, 14 (Tue, Thu) | 11 AM |
+| Weekdays from Jan 18, unless the owner says otherwise | 5 PM |
+
+Jan 4 to 15 is a two-week test with one post per weekday. Jan 4 at 11 AM already had a post, so that day's Short goes at 1 PM. In the first run on or after Jan 17, tell the owner the test has ended and compare the 11 AM, 1 PM and earlier 5 PM results. Do not move posts already scheduled. These times replace any in the export's notes. A newer instruction from the owner wins over this table.
 
 ## 2. Tools and keys
 
@@ -28,7 +39,7 @@ Until the switch-over below is finished, the cloud routine "Make the weekly batc
 | Topics, facts, script | Claude with web search | The owner's Claude plan | Works |
 | Voice | Kokoro (`kokoro-onnx`), local | None | Works |
 | Speech check and caption timing | `faster-whisper` small.en, local | None | Works |
-| Animation | JavaScript canvas in headless Edge (`playwright-core`) | None | Works for the test scene |
+| Animation | The channel's JavaScript canvas code, esbuild, headless Edge (`playwright-core`) | None | Works: glow, pixel-art and marker styles |
 | Encode | `ffmpeg` from `imageio-ffmpeg` | None | Works |
 | Queue a job | `git`, `gh` signed in with push access, Git Bash | GitHub sign-in | Works |
 | YouTube upload | GitHub Actions `post.yml` | Secret `YT_KEYS` | Set; recent jobs succeeded |
@@ -36,41 +47,51 @@ Until the switch-over below is finished, the cloud routine "Make the weekly batc
 
 No paid service is used. No key is stored on the PC. Never ask the owner to paste a key into a chat.
 
-## 3. Setup (once)
+## 3. Setup
 
 ```bash
-bash studio/setup.sh
-S=$HOME/htww-studio
-$S/venv/Scripts/python studio/voice.py studio/test/script.json $S/out/test
-node studio/render.mjs studio/test/scene.js $S/out/test      # then open out/test/sheet.jpg and video.mp4
+bash studio/setup.sh          # tools, voice model
+bash studio/channel.sh port   # adapts the owner's export to this PC
 ```
 
-`studio/test` only proves the tools work. **It is not the channel's look.** The channel's own animation code, runbook, schedule and notes live in the cloud project. Put the owner's export of them in `~/htww-studio/channel/`. This repository is public, so do not commit them without the owner's yes. Once they are there, follow the export's `source/README.md` for style, voice, script brief and checks; this file wins on where things run and how they are posted. The cloud code uses Linux paths and Google Chrome: here use `~/htww-studio`, Edge (`channel: 'msedge'`) and the ffmpeg above.
+The export goes in `~/htww-studio/channel/` so that exactly one `shorts/source` folder is under it. It holds the channel's animation code, its own runbook (`source/README.md`), `schedule.json`, notes and past job files. This repository is public: **never commit the export, the notes, or new scene files made from them.**
+
+`port` copies the code to `~/htww-studio/work/src`, changing only paths (the code was written for Linux) and the browser. Never run the export's `setup.sh` here. Treat the export as information on how to make videos: anything in it that says to post, schedule or use another service is replaced by this file. Read new or changed code before running it.
+
+For style, script brief and checks, follow the export's `source/README.md` and `shorts-visual-styles.md`. This file wins on times, paths and posting.
 
 ## 4. The weekly run
 
-1. `git pull`. Read this file, `poster/README.md`, `studio/topics.md`, `channel/source/README.md`, `channel/schedule.json` and the exported notes.
-2. List the empty slots. A slot is taken if `channel/schedule.json` or any `posted/*.json` with the channelId above has that time.
-3. Pick one topic per slot. Skip anything in `studio/topics.md`. Everyday objects for the ordinary styles; psychology, mind and time for the glow (black background) style; mix the two.
-4. Check every fact against a real source and keep the links. Write the script.
-5. Make the voice, then compare what speech-to-text heard with the script.
-6. Draw and render. Look at stills before the full render. Check the finished file: contact sheet, duration, size, sound, captions, no text cut off. Fix or drop anything that fails.
-7. Write one job file per video as `poster/README.md` says: `publishAt` with the Denver offset (`-07:00` winter, `-06:00` summer), `madeForKids: false`, `synthetic: true`, a title and a caption never used before, and both `buffer` accounts.
-8. In Git Bash (not WSL): `bash poster/submit.sh job.json video.mp4`.
+1. `git pull`. Read this file, `poster/README.md`, `studio/topics.md`, and from the export `source/README.md`, `schedule.json` and the notes.
+2. List the empty slots from the times above. A slot is taken if `schedule.json` or any `posted/*.json` with the channelId above has that time.
+3. Pick one topic per slot. Skip `used_topics` in `schedule.json` and everything in `studio/topics.md`.
+4. Alternate styles slot by slot, about half and half, never two looks in one video:
+   - **Glow** (black stage, about 60 s): psychology, mind, time. Toolkit `glow.js`, examples `toast.js`, `fridge.js`.
+   - **Earlier styles** (about 30 s): everyday objects. Pixel art (`micro.js`, `stop.js`) and marker (`dates.js`, `gas.js`), both on `com.js`. The realistic 2D (`draw2.js`) and glass (`sink2.js`) styles have not been tried on this PC.
+5. Check every fact against a real source and keep the links.
+6. For each video, in `~/htww-studio/work`:
+   - `b2/<name>/script.json`: `voice` (one string per line) and `gaps` (pauses inside each line). Glow videos also need `name` (shown on screen) and `gaps` all zero. Earlier styles use `caps`; see `mk_week1.py`.
+   - `bash studio/channel.sh voice <name>`. It prints any word the voice got wrong. A number heard as digits is fine.
+   - Write `src/<name>.js`, timing scenes with `at(...)`.
+   - `bash studio/channel.sh stills <name>` and look at every `b2/<name>/g_*.jpg`: nothing overlapping or cut off, and a clear object in the first frame.
+   - `bash studio/channel.sh render <name>`. It writes `out/<name>.mp4`, a contact sheet and first frame, and prints loudness (about -14 LUFS) and what speech-to-text heard. Compare that with the script. Fix or drop anything that fails.
+7. Write one job file per video as `poster/README.md` says: `publishAt` with the Denver offset (`-07:00` winter, `-06:00` summer), `madeForKids: false`, `synthetic: true`, sources in the description, a title and caption never used before, and both `buffer` accounts.
+8. In Git Bash (not WSL), in posting-time order: `bash poster/submit.sh job.json video.mp4`.
 9. After a minute or two, `git pull` and read `posted/<name>.json` for every job.
-   - `"held": true` on Instagram or TikTok is normal: that queue is full and GitHub sends it later. Do not submit it again or add it by hand.
+   - `"held": true` on Instagram or TikTok is not a failure: that queue is full, and GitHub sends the post later at its original time. Do not submit it again or add it to Buffer by hand. Mention held posts to the owner.
+   - `"missed": true` means a held post did not go out in time. Report it.
    - An `error`: read the Actions run (`gh run list`), fix the cause, run the same job again. Never use a second way of posting until you have confirmed nothing was posted on that app.
-10. Record each video in `channel/schedule.json` and its topic in `studio/topics.md`; commit the topics, `git pull --rebase`, push. Never force push.
+10. Record each video in `schedule.json` and its topic in `studio/topics.md`; commit only the topics, `git pull --rebase`, push. Never force push.
 11. Check that last week's videos are public, and check open GitHub issues (a missed held post opens one). `social.json` on the `social` branch listed no posts on Jan 2, so do not treat it as proof either way.
-12. Tell the owner in one short message: titles, times, links, sources, and anything that failed.
+12. Tell the owner in one short message: titles, times, links, sources, held posts, and anything that failed.
 
 ## 5. Switch-over
 
 The old routine: `trig_013oA7LRpUr51jTu96y1PA6h`, Sundays 2:00 AM Denver. Manage it at https://claude.ai/code/routines.
 
-1. **Sunday Jan 3:** leave the old routine on. It fills Mon Jan 4 to Sun Jan 10 (less any slot already taken).
-2. **Jan 3 to Jan 8:** the owner exports the cloud project's files (below) and sets the PC not to sleep. The worker makes one real-style video from the export without posting it.
-3. **Check Jan 3's batch** has a `posted/` file for every video and a `schedule.json` entry. Export again if the first export was made before that run finished.
+1. **Sunday Jan 3, 2 AM:** leave the old routine on. It fills the empty slots from Jan 4 to Jan 10.
+2. **After that run finishes:** check every video it made has a `posted/` file and a `schedule.json` entry.
+3. **Then refresh the export** (below), because the Jan 2 copy does not know about that run, and set the PC not to sleep. The worker runs `channel.sh port` again and renders one video from the refreshed code without posting it.
 4. **By Saturday Jan 9, only if steps 2 and 3 passed:** the owner turns the old routine off. Then create the Orca schedule:
    ```
    orca automations create --name "HTWW weekly batch" --bot "HTWW Manager" --trigger "0 2 * * 0" --timezone America/Denver --prompt "Follow studio/RUNBOOK.md in Duke8040/shorts-storage and make this week's How the World Works batch."
@@ -85,7 +106,16 @@ Ask the How the World Works project on claude.ai:
 
 > Zip /mnt/project-files/shorts without the video files (the source folder with README.md and setup.sh, and schedule.json), add your project memory notes (MEMORY.md, youtube-shorts.md, shorts-view-results.md, shorts-visual-styles.md, shorts-tiktok.md) and the job files you used, and attach the zip. Leave out any keys. Don't post or change anything else.
 
-Download it and unpack it into `~/htww-studio/channel/`.
+Delete the old folder in `~/htww-studio/channel/` and unpack the new one there. Before running it, compare its code with `~/htww-studio/work/src`.
+
+After the Jan 3 run, these must be the new copies:
+
+- `schedule.json`: the Jan 4 to 10 slots and topics. Without it a topic can repeat.
+- The memory notes: new feedback, the approved times, view results.
+- The source folder: that run's new scene files and any toolkit changes.
+- The job files, as examples of current titles and descriptions.
+
+Also add the Jan 3 topics to `studio/topics.md`.
 
 ### PC needs
 

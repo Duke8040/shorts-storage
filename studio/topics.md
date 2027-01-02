@@ -17,3 +17,4 @@ Built Jan 2, 2027 from `posted/`, the video files in this repository and the old
 - visible nerves (illusion of transparency)
 - the liking gap
 - feeling watched
+- peak-end rule (test Short made Jan 2, never posted; it may still be used once)
